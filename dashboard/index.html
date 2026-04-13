@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Order Dashboard</h1>
+    <span id="last-updated"></span>
+  </header>
+
+  <section class="stats" id="stats">
+    <div class="stat-card">
+      <div class="stat-label">Всего заказов</div>
+      <div class="stat-value" id="stat-total">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Новые</div>
+      <div class="stat-value" id="stat-new">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Сумма (₸)</div>
+      <div class="stat-value" id="stat-sum">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Городов</div>
+      <div class="stat-value" id="stat-cities">—</div>
+    </div>
+  </section>
+
+  <section class="filters">
+    <input id="search" type="text" placeholder="Поиск по имени / телефону…" />
+    <select id="filter-status">
+      <option value="">Все статусы</option>
+      <option value="new">Новый</option>
+      <option value="in-progress">В работе</option>
+      <option value="complete">Выполнен</option>
+      <option value="cancel">Отменён</option>
+    </select>
+    <select id="filter-source">
+      <option value="">Все источники</option>
+      <option value="instagram">Instagram</option>
+      <option value="google">Google</option>
+      <option value="whatsapp">WhatsApp</option>
+    </select>
+  </section>
+
+  <div class="table-wrap">
+    <table id="orders-table">
+      <thead>
+        <tr>
+          <th>#CRM</th>
+          <th>Имя</th>
+          <th>Телефон</th>
+          <th>Город</th>
+          <th>Сумма</th>
+          <th>Статус</th>
+          <th>Источник</th>
+          <th>Дата</th>
+        </tr>
+      </thead>
+      <tbody id="orders-body">
+        <tr><td colspan="8" class="loading">Загрузка…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

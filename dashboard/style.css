@@ -1,0 +1,98 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f0f2f5;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+header {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header h1 { font-size: 1.4rem; font-weight: 600; }
+#last-updated { font-size: .75rem; opacity: .6; }
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+}
+.stat-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.stat-label { font-size: .75rem; text-transform: uppercase; color: #888; margin-bottom: .4rem; }
+.stat-value { font-size: 1.8rem; font-weight: 700; color: #1a1a2e; }
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: .75rem;
+  padding: 0 2rem 1rem;
+  flex-wrap: wrap;
+}
+.filters input,
+.filters select {
+  padding: .5rem .9rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: .9rem;
+  background: #fff;
+  outline: none;
+  transition: border-color .2s;
+}
+.filters input:focus,
+.filters select:focus { border-color: #6c63ff; }
+.filters input { flex: 1; min-width: 200px; }
+
+/* Table */
+.table-wrap {
+  margin: 0 2rem 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  overflow-x: auto;
+}
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+thead { background: #f8f8fc; }
+th {
+  padding: .85rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #555;
+  border-bottom: 2px solid #eee;
+  white-space: nowrap;
+}
+td {
+  padding: .75rem 1rem;
+  border-bottom: 1px solid #f2f2f2;
+  vertical-align: middle;
+}
+tbody tr:hover { background: #fafafa; }
+
+/* Status badges */
+.badge {
+  display: inline-block;
+  padding: .2rem .6rem;
+  border-radius: 20px;
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.badge-new        { background: #e0f0ff; color: #0070cc; }
+.badge-in-progress { background: #fff4d6; color: #c47f00; }
+.badge-complete   { background: #d4edda; color: #1a7a3a; }
+.badge-cancel     { background: #fde8e8; color: #c0392b; }
+.badge-default    { background: #eee; color: #555; }
+
+.loading { text-align: center; padding: 2rem; color: #aaa; }

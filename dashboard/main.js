@@ -28,9 +28,9 @@ async function detectSchema() {
 
 async function fetchOrders() {
   await detectSchema();
-  const cols  = isExtended ? EXTENDED_COLS : BASE_COLS;
-  const order = isExtended ? "synced_at.desc" : "id.desc";
-  const url   = `${SUPABASE_URL}/rest/v1/orders?select=${cols}&order=${order}&limit=200`;
+  const cols = isExtended ? EXTENDED_COLS : BASE_COLS;
+  // Always sort by synced_at desc — id is stored as text so numeric sort breaks
+  const url  = `${SUPABASE_URL}/rest/v1/orders?select=${cols}&order=synced_at.desc&limit=200`;
 
   const resp = await fetch(url, { headers: HEADERS });
   if (!resp.ok) throw new Error(`Supabase ${resp.status}: ${await resp.text()}`);

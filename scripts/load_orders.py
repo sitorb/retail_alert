@@ -42,7 +42,7 @@ def build_payload(order: dict) -> dict:
         "lastName": order.get("lastName", ""),
         "phone": order.get("phone", ""),
         "email": order.get("email", ""),
-        "orderType": order.get("orderType", "eshop-individual"),
+        "orderType": "main",            # only type configured in this account
         "orderMethod": order.get("orderMethod", "shopping-cart"),
         "status": order.get("status", "new"),
         "items": items,
@@ -70,7 +70,6 @@ def create_order(order: dict, index: int) -> dict | None:
     data = {
         "apiKey": RETAILCRM_API_KEY,
         "order": json.dumps(payload, ensure_ascii=False),
-        "site": RETAILCRM_URL.split("//")[1].split(".")[0],  # subdomain as site code
     }
 
     try:
@@ -121,7 +120,7 @@ def main():
         ids_file = ROOT / "order-dashboard" / "crm_ids.json"
         with open(ids_file, "w", encoding="utf-8") as f:
             json.dump(created_ids, f)
-        print(f"CRM IDs saved → {ids_file}")
+        print(f"CRM IDs saved -> {ids_file}")
 
 
 if __name__ == "__main__":

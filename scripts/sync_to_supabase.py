@@ -69,11 +69,19 @@ def crm_order_to_row(o: dict, extended: bool) -> dict:
     """Map a RetailCRM order to a Supabase row (base or extended schema)."""
     delivery = o.get("delivery") or {}
     address  = delivery.get("address") or {}
-    items    = o.get("items") or []
-    total    = sum(
-        (i.get("initialPrice") or 0) * (i.get("quantity") or 1)
-        for i in items
-    )
+    items = o.get("items") or []
+    # totalSumm is the authoritative field (set by CRM, works for manual orders too)
+    # Fallback to summ, then calculate from items (API-created orders without totalSumm)
+    if o.get("totalSumm") not in (None, 0, ""):
+        total = float(o["totalSumm"])
+    elif o.get("summ") not in (None, 0, ""):
+        total = float(o["summ"])
+    else:
+        total = sum(
+            (i.get("initialPrice") or i.get("purchasePrice") or 0)
+            * (i.get("quantity") or 1)
+            for i in items
+        )
     custom   = o.get("customFields") or {}
     now      = datetime.now(timezone.utc).isoformat()
 
